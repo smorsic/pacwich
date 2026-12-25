@@ -12,7 +12,13 @@ import {
 } from "fs";
 import path from "path";
 import { getToolEndUserVersion } from "@pacwich/common";
+import { PACWICH_VERSION } from "@pacwich/common/version";
 import { createScriptLogger } from "@pacwich/meta/util";
+import {
+  createAgentDocs,
+  PUBLIC_AGENT_DOC_FILE_NAMES,
+  renderPublicAgentsMd,
+} from "@pacwich/meta/util/agentDocs";
 import { createRslib, mergeRslibConfig, type RslibConfig } from "@rslib/core";
 import { $ } from "bun";
 import { generateDtsBundle } from "dts-bundle-generator";
@@ -262,9 +268,16 @@ export const runBuild = async () => {
     );
   }
 
-  copyFileSync(
-    path.resolve(__dirname, "../AGENTS.md"),
+  const { combinedContent: agentsMdContent } = await createAgentDocs({
+    scriptName: "Build:AGENTS.md",
+    fileNames: PUBLIC_AGENT_DOC_FILE_NAMES,
+  });
+  writeFileSync(
     path.resolve(DIST_PATH, "AGENTS.md"),
+    renderPublicAgentsMd({
+      combinedContent: agentsMdContent,
+      version: PACWICH_VERSION,
+    }),
   );
 
   cpSync(

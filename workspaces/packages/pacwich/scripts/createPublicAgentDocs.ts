@@ -10,6 +10,7 @@ import {
 import { PACWICH_VERSION } from "@pacwich/common/version";
 import {
   createAgentDocs,
+  PUBLIC_AGENT_DOC_FILE_NAMES,
   type AgentDocFileName,
 } from "@pacwich/meta/util/agentDocs";
 
@@ -25,7 +26,8 @@ const VAR_NAMES: Record<AgentDocFileName, string> = {
 // The `agents/` split filenames + navigation footers come from the shared
 // doc-slice registry (`@pacwich/common/docs`), so this build channel stays in
 // sync with the MCP resources and skills. Dev docs have no slice and are
-// excluded from the public split. The combined `AGENTS.md` gets no footers.
+// excluded from the public split. The combined `AGENTS.md` is written to dist
+// by scripts/build.ts so it never sits in the workspace dir.
 const SLICE_BY_SOURCE = new Map(
   DOC_SLICES.map((slice) => [slice.sourceName, slice]),
 );
@@ -34,9 +36,9 @@ const escapeForTemplateLiteral = (content: string): string =>
   content.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${");
 
 if (import.meta.main) {
-  const { logger, contents, combinedContent } = await createAgentDocs({
+  const { logger, contents } = await createAgentDocs({
     scriptName: "pacwich:Public Agent Docs",
-    includeDevDocs: false,
+    fileNames: PUBLIC_AGENT_DOC_FILE_NAMES,
   });
 
   const constants = Object.entries(contents).map(([name, content]) => {
@@ -62,18 +64,6 @@ if (import.meta.main) {
   fs.writeFileSync(modulePath, moduleContent);
 
   const versionStamp = renderVersionStamp(PACWICH_VERSION);
-
-  const agentsMdPath = path.join(process.cwd(), "AGENTS.md");
-  logger.info(`Writing ${path.relative(process.cwd(), agentsMdPath)}...`);
-  fs.writeFileSync(
-    agentsMdPath,
-    `
-<!-- pacwich (npm package) agent documentation begin -->
-${combinedContent}
-${versionStamp}
-<!-- pacwich (npm package) agent documentation end -->
-`.trim(),
-  );
 
   const agentsDir = path.join(process.cwd(), "agents");
   fs.mkdirSync(agentsDir, { recursive: true });

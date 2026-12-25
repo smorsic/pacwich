@@ -1,4 +1,5 @@
 import path from "path";
+import { renderVersionStamp } from "@pacwich/common/docs";
 import { TOOL_VERSIONS } from "@pacwich/common/toolVersions";
 import { createScriptLogger } from ".";
 
@@ -8,18 +9,30 @@ if (!PACWICH_PROJECT_PATH) {
   throw new Error("PACWICH_PROJECT_PATH must be set");
 }
 
+export const AGENT_DOC_FILE_PATHS = {
+  overview: "md/ai/context/overview.md",
+  concepts: "md/ai/context/concepts.md",
+  cliExamples: "md/ai/context/cliExamples.md",
+  apiExamples: "md/ai/context/apiExamples.md",
+  config: "md/ai/context/config.md",
+  development: "md/ai/context/_development.md",
+} as const;
+
+export type AgentDocFileName = keyof typeof AGENT_DOC_FILE_PATHS;
+
+export const PUBLIC_AGENT_DOC_FILE_NAMES: AgentDocFileName[] = [
+  "overview",
+  "concepts",
+  "cliExamples",
+  "apiExamples",
+  "config",
+];
+
 export interface CreateAgentDocsOptions {
-  includeDevDocs?: boolean;
+  /** Docs to combine, in order */
+  fileNames: AgentDocFileName[];
   scriptName: string;
 }
-
-export type AgentDocFileName =
-  | "overview"
-  | "concepts"
-  | "cliExamples"
-  | "apiExamples"
-  | "config"
-  | "development";
 
 const OVERVIEW_END_MARKER = "<!--End pacwich overview-->";
 
@@ -49,25 +62,12 @@ export const createAgentDocs = async (options: CreateAgentDocsOptions) => {
 
   logger.info("Creating Agent docs...");
 
-  const contextFiles: { path: string; name: AgentDocFileName }[] = [
-    { path: "md/ai/context/overview.md", name: "overview" },
-    { path: "md/ai/context/concepts.md", name: "concepts" },
-    { path: "md/ai/context/cliExamples.md", name: "cliExamples" },
-    { path: "md/ai/context/apiExamples.md", name: "apiExamples" },
-    { path: "md/ai/context/config.md", name: "config" },
-  ];
+  const contextFiles = options.fileNames.map((name) => ({
+    name,
+    path: AGENT_DOC_FILE_PATHS[name],
+  }));
 
-  if (options.includeDevDocs) {
-    contextFiles.push({
-      path: "md/ai/context/_development.md",
-      name: "development",
-    });
-  }
-
-  const contents: Record<AgentDocFileName, string> = {} as Record<
-    AgentDocFileName,
-    string
-  >;
+  const contents: Partial<Record<AgentDocFileName, string>> = {};
 
   let combinedContent = "";
   for (const contextFile of contextFiles) {
@@ -88,3 +88,20 @@ export const createAgentDocs = async (options: CreateAgentDocsOptions) => {
 
   return { logger, combinedContent, contents };
 };
+
+export type RenderPublicAgentsMdOptions = {
+  combinedContent: string;
+  version: string;
+};
+
+/** Content of the combined public AGENTS.md shipped in the package dist */
+export const renderPublicAgentsMd = ({
+  combinedContent,
+  version,
+}: RenderPublicAgentsMdOptions): string =>
+  `
+<!-- pacwich (npm package) agent documentation begin -->
+${combinedContent}
+${renderVersionStamp(version)}
+<!-- pacwich (npm package) agent documentation end -->
+`.trim();

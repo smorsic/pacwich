@@ -6,7 +6,7 @@ import { createAgentDocs } from "../util/agentDocs";
 if (import.meta.main) {
   const { logger, combinedContent } = await createAgentDocs({
     scriptName: "AGENTS.md",
-    includeDevDocs: true,
+    fileNames: ["overview", "development"],
   });
 
   logger.info("Writing to AGENTS.md");
