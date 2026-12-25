@@ -31,9 +31,10 @@ and upgrades are at maintainer's discretion.
 Run `bun install` at the repo root. You can run `mise install`
 afterwards to install dev tool versions (Bun, node, pnpm, etc.).
 
-After install you should have an AGENTS.md file, which is the
-same as the user-facing AGENTS.md that shipped with the package,
-plus development guidelines for an agent.
+After install you should have a root AGENTS.md file, which contains
+the overview from the user-facing AGENTS.md that ships with the package,
+plus development guidelines for an agent. The full user-facing AGENTS.md
+is written to `workspaces/packages/pacwich/dist/` by the build.
 
 The codebase employs a some consistency in its patterns that
 contributions are expected to match. You might also review

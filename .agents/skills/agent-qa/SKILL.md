@@ -13,7 +13,7 @@ The user may specify scopes for the validation:
   - "All" or freeform input
   - Features may be scoped by layers (CLI/API/config/AI doc features/etc.) or named features
 - Documentation to read
-  - AGENTS.md (should already be in context from CLAUDE.md link)
+  - The package's shipped AGENTS.md (see "Referencing documentation" below)
   - Documentation website
   - TSDoc for the API (not read if API not in scope)
   - README.md (purposefully not full reference)
@@ -42,7 +42,9 @@ to need to read GitHub source code or node_modules to have a successful developm
 
 #### Referencing documentation
 
-The existing AGENTS.md in context suffices, as this is how it would be provided to an end user's agent.
+The repo's root AGENTS.md only has the overview and dev guidelines. Read the full user-facing AGENTS.md as shipped with the package:
+`workspaces/packages/pacwich/dist/AGENTS.md` for the local build (run `bun pw build` first if missing), or https://pacwich.dev/AGENTS.md for the published package.
+This is an allowed exception to the source-reading rule, since it's exactly what an end user's agent gets in `node_modules/pacwich/AGENTS.md`.
 
 The documentation website is accessed by reading from https://pacwich.dev/llms.txt
 and looking up pages from its manifest.
