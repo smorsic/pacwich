@@ -1,7 +1,5 @@
 #  Local files
-mise.local.toml
-CLAUDE.local.md
-AGENTS.local.md
+*.local*
 
 # Note: skills generated from .agents
 .claude/*
