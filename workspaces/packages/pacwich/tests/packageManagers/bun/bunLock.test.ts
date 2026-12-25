@@ -9,6 +9,8 @@ import { describe, test, expect } from "../../util/testFramework";
 
 const rootDirectory = process.env.PACWICH_PROJECT_PATH as string;
 
+const _Bun = typeof Bun !== "undefined" ? Bun : null;
+
 describe("bun.lock utilities", () => {
   describe("parseBunLock", () => {
     test("parses minimal JSONC lockfile", () => {
@@ -117,7 +119,7 @@ describe("bun.lock utilities", () => {
       const projectBunLock = readBunLockfile(rootDirectory) as RelevantBunLock;
 
       expect(projectBunLock).toEqual({
-        lockfileVersion: 1,
+        lockfileVersion: _Bun?.version.match(/^1\.[0-3]/) ? 1 : 2,
         workspaces: expect.any(Object),
       });
 
