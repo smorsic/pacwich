@@ -1,8 +1,11 @@
 #  Local files
-*.local*
+*.local
+*.local.*
 
 # Note: skills generated from .agents
-.claude/*
+.claude
+.opencode
+.pi
 
 # generic personal ignored files
 *ignore-me*

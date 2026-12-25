@@ -13,7 +13,7 @@ if (process.env.DISABLE_README_AUTO_UPDATE !== "true") {
 
 await $`bun create-agents-md`;
 await $`bun create-mise-toml`;
-await $`bun create-claude-skill-links`;
+await $`bun create-agent-settings`;
 await $`bunx husky`;
 await $`bun mise`;
 await $`bunx pacwich verify`;
