@@ -80,7 +80,8 @@
     "portless-start": "portless proxy start --no-tls",
     "portless-stop": "portless proxy stop",
     "init-pacwich-package": "PACWICH_PROJECT_PATH=$PWD bun --cwd=workspaces/packages/pacwich run create-modules && bun --cwd=workspaces/libraries/pacwich-common run build:dts",
-    "prepare": "bun prepare.ts"
+    "prepare": "bun prepare.ts",
+    "audit:mcp": "npx --yes agent-config-guard@0.1.2 scan .mcp.json --fail-on warning"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
